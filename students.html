@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Registered Students | Elite Training Institute</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        <i class="fa-solid fa-graduation-cap"></i>
+        <h2>Elite Training Institute</h2>
+    </div>
+
+    <nav>
+
+        <a href="index.html">Home</a>
+        <a href="register.html">Register</a>
+        <a href="students.html">Students</a>
+
+    </nav>
+
+</header>
+
+<section class="students-page">
+
+    <div class="dashboard">
+
+        <h1>Registered Students Dashboard</h1>
+
+        <p>Manage all registered students in one place.</p>
+
+        <div class="dashboard-top">
+
+            <h3>Total Students :
+                <span id="totalStudents">0</span>
+            </h3>
+
+            <input type="text"
+                id="search"
+                placeholder="🔍 Search Student">
+
+        </div>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Mobile</th>
+                        <th>Department</th>
+                        <th>Course</th>
+                        <th>Action</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="studentTable">
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="dashboard-buttons">
+
+            <a href="register.html" class="btn">
+                Register Another Student
+            </a>
+
+            <a href="index.html" class="btn2">
+                Back Home
+            </a>
+
+            <button id="clearAll" class="btn">
+                Clear All
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<script>
+
+let students = JSON.parse(localStorage.getItem("students")) || [];
+
+const table = document.getElementById("studentTable");
+
+const total = document.getElementById("totalStudents");
+
+function loadStudents(){
+
+table.innerHTML="";
+
+total.innerHTML=students.length;
+
+students.forEach((student,index)=>{
+
+table.innerHTML +=`
+
+<tr>
+
+<td>${student.name}</td>
+
+<td>${student.email}</td>
+
+<td>${student.mobile}</td>
+
+<td>${student.department}</td>
+
+<td>${student.course}</td>
+
+<td>
+
+<button onclick="deleteStudent(${index})">
+
+Delete
+
+</button>
+
+</td>
+
+</tr>
+
+`;
+
+});
+
+}
+
+loadStudents();
+
+function deleteStudent(index){
+
+students.splice(index,1);
+
+localStorage.setItem("students",JSON.stringify(students));
+
+loadStudents();
+
+}
+
+document.getElementById("clearAll").onclick=function(){
+
+if(confirm("Delete all students?")){
+
+localStorage.removeItem("students");
+
+students=[];
+
+loadStudents();
+
+}
+
+};
+
+document.getElementById("search").addEventListener("keyup",function(){
+
+let value=this.value.toLowerCase();
+
+let rows=document.querySelectorAll("#studentTable tr");
+
+rows.forEach(function(row){
+
+row.style.display=row.innerText.toLowerCase().includes(value)?"":"none";
+
+});
+
+});
+
+</script>
+
+</body>
+
+</html>
